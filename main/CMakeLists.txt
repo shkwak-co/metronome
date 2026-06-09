@@ -1,0 +1,23 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "led_control.c"
+        "buzzer.c"
+        "metronome.c"
+        "settings_store.c"
+        "wifi_apsta.c"
+        "web_ui.c"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES
+        esp_driver_gpio
+        esp_driver_ledc
+        esp_event
+        esp_http_server
+        esp_netif
+        esp_wifi
+        nvs_flash
+    EMBED_FILES
+        "ui/index.html"
+        "ui/app.css"
+        "ui/app.js"
+)

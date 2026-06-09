@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matronome</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ESP32</p>
+        <h1>Matronome</h1>
+      </div>
+      <div class="connection" aria-live="polite">
+        <span class="connection-dot" id="connectionDot"></span>
+        <span id="connectionText">AP</span>
+      </div>
+    </header>
+
+    <section class="tempo-panel" aria-label="metronome">
+      <div class="led-rail" id="ledRail" aria-label="led sequence">
+        <span class="led green"></span>
+        <span class="led red"></span>
+        <span class="led red"></span>
+        <span class="led yellow"></span>
+        <span class="led red"></span>
+        <span class="led red"></span>
+        <span class="led green"></span>
+      </div>
+
+      <div class="tempo-readout">
+        <button class="icon-button" id="bpmDown" type="button" aria-label="BPM down">−</button>
+        <div class="bpm-face">
+          <span id="bpmValue">120</span>
+          <small>BPM</small>
+        </div>
+        <button class="icon-button" id="bpmUp" type="button" aria-label="BPM up">+</button>
+      </div>
+
+      <input id="bpmRange" class="range tempo-range" type="range" min="40" max="240" value="120">
+
+      <div class="meter-row">
+        <label class="meter-select">
+          <span>박자</span>
+          <select id="meterSelect" aria-label="박자">
+            <optgroup label="자주 사용">
+              <option value="1/4">1/4 연습</option>
+              <option value="2/4">2/4</option>
+              <option value="3/4">3/4</option>
+              <option value="4/4" selected>4/4 기본</option>
+              <option value="6/8">6/8</option>
+            </optgroup>
+            <optgroup label="그 밖의 박자">
+              <option value="5/4">5/4</option>
+              <option value="7/8">7/8</option>
+              <option value="9/8">9/8</option>
+              <option value="12/8">12/8</option>
+            </optgroup>
+          </select>
+        </label>
+        <div class="meter-status">
+          <span id="beatPosition">1 / 4</span>
+          <div class="beat-dots" id="beatDots" aria-label="현재 박"></div>
+        </div>
+      </div>
+
+      <button class="primary-action" id="toggleRun" type="button">Start</button>
+    </section>
+
+    <section class="control-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>소리</h2>
+          <label class="switch-control">
+            <input id="soundEnabled" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span id="soundState">On</span>
+          </label>
+        </div>
+        <p class="panel-summary" id="beepSummary">2000 Hz · 50 ms</p>
+        <label class="control-row">
+          <span>Hz</span>
+          <input id="beepHz" class="range" type="range" min="200" max="5000" step="50" value="2000">
+        </label>
+        <label class="control-row">
+          <span>ms</span>
+          <input id="beepMs" class="range" type="range" min="10" max="200" step="5" value="50">
+        </label>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>LED</h2>
+          <span id="ledSummary">7 / 7</span>
+        </div>
+        <div class="led-toggle-grid" id="ledToggles">
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="0" checked>
+            <span class="led-swatch green"></span>
+            <small>1</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="1" checked>
+            <span class="led-swatch red"></span>
+            <small>2</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="2" checked>
+            <span class="led-swatch red"></span>
+            <small>3</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="3" checked>
+            <span class="led-swatch yellow"></span>
+            <small>4</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="4" checked>
+            <span class="led-swatch red"></span>
+            <small>5</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="5" checked>
+            <span class="led-swatch red"></span>
+            <small>6</small>
+          </label>
+          <label class="led-toggle">
+            <input type="checkbox" data-led-index="6" checked>
+            <span class="led-swatch green"></span>
+            <small>7</small>
+          </label>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Wi-Fi</h2>
+          <span id="wifiState">idle</span>
+        </div>
+        <div class="wifi-grid">
+          <select id="networkList" aria-label="Wi-Fi network">
+            <option value="">Network</option>
+          </select>
+          <button class="secondary-action" id="scanWifi" type="button">Scan</button>
+          <input id="wifiPassword" type="password" placeholder="Password" autocomplete="current-password">
+          <button class="secondary-action" id="saveWifi" type="button">Save</button>
+        </div>
+        <button class="quiet-action" id="clearWifi" type="button">Clear saved Wi-Fi</button>
+      </article>
+    </section>
+
+    <footer class="status-line">
+      <span id="apInfo">AP 192.168.4.1</span>
+      <span id="staInfo">STA idle</span>
+    </footer>
+  </main>
+</body>
+</html>

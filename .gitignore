@@ -1,0 +1,78 @@
+# ESP-IDF build output
+build/
+build-*/
+managed_components/
+dependencies.lock
+sdkconfig.old
+
+# CMake and Ninja generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+*.ninja
+.ninja_*
+
+# Firmware and binary artifacts
+*.bin
+*.elf
+*.map
+*.hex
+*.uf2
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# ESP-IDF local tooling
+.espressif/
+components/.idf/
+**/components/.idf/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+dist/
+
+# Editor and language-server state
+.cache/
+.ccls-cache/
+.clangd/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.orig
+
+# OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# User-specific IDE files
+*.user
+*.workspace
+*.suo
+*.sln.docstates
